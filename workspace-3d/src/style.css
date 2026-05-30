@@ -16,11 +16,6 @@ body {
 }
 
 .jitter {
-    animation-duration: 0.7s;
-    animation-timing-function: ease-in-out;
-    animation-fill-mode: forwards;
-    animation-iteration-count: infinite;
-    animation-name: jittery;
     z-index: -10;
 }
 
@@ -45,47 +40,5 @@ body {
     .icon-control-container {
         height: 19.5px;
         width: 19.5px;
-    }
-}
-
-@keyframes jittery {
-    10% {
-        transform: translate(-0.02px, -0.02px) scale(1, 1);
-    }
-
-    20% {
-        transform: translate(0.02px, 0.02px) scale(1, 1);
-    }
-
-    30% {
-        transform: translate(-0.03px, -0.03px) scale(1, 1);
-    }
-
-    40% {
-        transform: translate(0.01px, 0.02px) scale(1, 1);
-    }
-
-    50% {
-        transform: translate(-0.01px, -0.01px) scale(1, 1);
-    }
-
-    60% {
-        transform: translate(0px, 0.01px) scale(1, 1);
-    }
-
-    70% {
-        transform: translate(-0.01px, -0.02px) scale(1, 1);
-    }
-
-    80% {
-        transform: translate(0.01px, 0.02px) scale(1, 1);
-    }
-
-    90% {
-        transform: translate(-0.02px, -0.01px) scale(1, 1);
-    }
-
-    100% {
-        transform: translate(0.01px, 0.01px) scale(1, 1);
     }
 }

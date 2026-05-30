@@ -25,7 +25,7 @@ const keys: { [key in CameraKey]: CameraKeyframe } = {
         focalPoint: new THREE.Vector3(400, 300, 0),
     },
     monitor: {
-        position: new THREE.Vector3(0, 950, 2000),
+        position: new THREE.Vector3(0, 950, 1200),
         focalPoint: new THREE.Vector3(0, 950, 0),
     },
     desk: {
@@ -61,7 +61,7 @@ export class MonitorKeyframe extends CameraKeyframeInstance {
     update() {
         const aspect = this.sizes.height / this.sizes.width;
         const additionalZoom = this.sizes.width < 768 ? 0 : 600;
-        this.targetPos.z = this.origin.z + aspect * 1200 - additionalZoom;
+        this.targetPos.z = this.origin.z + aspect * 800 - additionalZoom;
         this.position.copy(this.targetPos);
     }
 }
