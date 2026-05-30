@@ -8,8 +8,8 @@ import Sizes from '../Utils/Sizes';
 import Camera from '../Camera/Camera';
 import EventEmitter from '../Utils/EventEmitter';
 
-const SCREEN_SIZE = { w: 1024, h: 768 };
-const IFRAME_PADDING = 8;
+const SCREEN_SIZE = { w: 1280, h: 1024 };
+const IFRAME_PADDING = 16;
 const IFRAME_SIZE = {
     w: SCREEN_SIZE.w - IFRAME_PADDING * 2,
     h: SCREEN_SIZE.h - IFRAME_PADDING * 2,
@@ -203,7 +203,7 @@ export default class MonitorScreen extends EventEmitter {
         iframe.style.boxSizing = 'border-box';
         iframe.style.opacity = '1';
         iframe.style.filter =
-            'brightness(0.98) contrast(1.12) saturate(0.82) sepia(0.03)';
+            'brightness(0.96) contrast(1.22) saturate(0.74) sepia(0.08)';
         iframe.className = 'jitter';
         iframe.id = 'computer-screen';
         iframe.frameBorder = '0';
@@ -275,7 +275,7 @@ export default class MonitorScreen extends EventEmitter {
             smudge: {
                 texture: textures.monitorSmudgeTexture,
                 blending: THREE.AdditiveBlending,
-                opacity: 0.012,
+                opacity: 0.025,
                 offset: 24,
             },
             innerShadow: {
@@ -287,13 +287,13 @@ export default class MonitorScreen extends EventEmitter {
             video: {
                 texture: this.videoTextures['video-1'],
                 blending: THREE.AdditiveBlending,
-                opacity: 0.006,
+                opacity: 0.016,
                 offset: 10,
             },
             video2: {
                 texture: this.videoTextures['video-2'],
                 blending: THREE.AdditiveBlending,
-                opacity: 0.003,
+                opacity: 0.006,
                 offset: 15,
             },
         };
@@ -522,9 +522,9 @@ export default class MonitorScreen extends EventEmitter {
      * Creates a soft CRT point light emitting from the monitor to cast an OS glow on the desk
      */
     createMonitorGlow() {
-        const color = 0x9fb6c4; // Muted neutral CRT spill
-        const intensity = 0.1;
-        const distance = 1600;
+        const color = 0x2d342a; // Muted neutral CRT spill
+        const intensity = 0.28;
+        const distance = 2500;
 
         const glowLight = new THREE.PointLight(color, intensity, distance);
         glowLight.castShadow = false;
