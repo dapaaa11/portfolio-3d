@@ -9,10 +9,10 @@ import Camera from '../Camera/Camera';
 import EventEmitter from '../Utils/EventEmitter';
 
 const SCREEN_SIZE = { w: 1280, h: 1024 };
-const IFRAME_PADDING = 32;
+const IFRAME_PADDING = 16;
 const IFRAME_SIZE = {
-    w: SCREEN_SIZE.w - IFRAME_PADDING,
-    h: SCREEN_SIZE.h - IFRAME_PADDING,
+    w: SCREEN_SIZE.w - IFRAME_PADDING * 2,
+    h: SCREEN_SIZE.h - IFRAME_PADDING * 2,
 };
 
 export default class MonitorScreen extends EventEmitter {
@@ -203,7 +203,7 @@ export default class MonitorScreen extends EventEmitter {
         iframe.style.boxSizing = 'border-box';
         iframe.style.opacity = '1';
         iframe.style.filter =
-            'brightness(0.94) contrast(1.18) saturate(0.72) sepia(0.1)';
+            'brightness(0.96) contrast(1.22) saturate(0.74) sepia(0.08)';
         iframe.className = 'jitter';
         iframe.id = 'computer-screen';
         iframe.frameBorder = '0';
@@ -275,7 +275,7 @@ export default class MonitorScreen extends EventEmitter {
             smudge: {
                 texture: textures.monitorSmudgeTexture,
                 blending: THREE.AdditiveBlending,
-                opacity: 0.035,
+                opacity: 0.025,
                 offset: 24,
             },
             innerShadow: {
@@ -287,13 +287,13 @@ export default class MonitorScreen extends EventEmitter {
             video: {
                 texture: this.videoTextures['video-1'],
                 blending: THREE.AdditiveBlending,
-                opacity: 0.025,
+                opacity: 0.016,
                 offset: 10,
             },
             video2: {
                 texture: this.videoTextures['video-2'],
                 blending: THREE.AdditiveBlending,
-                opacity: 0.01,
+                opacity: 0.006,
                 offset: 15,
             },
         };
