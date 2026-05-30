@@ -203,7 +203,7 @@ export default class MonitorScreen extends EventEmitter {
         iframe.style.boxSizing = 'border-box';
         iframe.style.opacity = '1';
         iframe.style.filter =
-            'brightness(0.9) contrast(1.14) saturate(0.82) sepia(0.04)';
+            'brightness(0.94) contrast(1.18) saturate(0.72) sepia(0.1)';
         iframe.className = 'jitter';
         iframe.id = 'computer-screen';
         iframe.frameBorder = '0';
@@ -519,11 +519,11 @@ export default class MonitorScreen extends EventEmitter {
     }
 
     /**
-     * Creates a soft blue point light emitting from the monitor to cast an OS glow on the desk
+     * Creates a soft CRT point light emitting from the monitor to cast an OS glow on the desk
      */
     createMonitorGlow() {
-        const color = 0x17345a; // Subtle cool CRT spill
-        const intensity = 0.35;
+        const color = 0x2d342a; // Muted neutral CRT spill
+        const intensity = 0.28;
         const distance = 2500;
 
         const glowLight = new THREE.PointLight(color, intensity, distance);

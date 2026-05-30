@@ -3,12 +3,9 @@ import { useLanguage } from './LanguageContext';
 
 export interface ChannelProps {}
 
-// POST /api/send-email — expects { name, email, message, company }
-// email is required by the mailer; we collect it as an optional field
-// and fall back to a placeholder if not provided.
-const API_ENDPOINT = '/api/send-email';
+const CONTACT_EMAIL = 'afterhours.std@gmail.com';
 
-type TransmitState = 'idle' | 'sending' | 'sent' | 'error';
+type TransmitState = 'idle' | 'opening' | 'opened' | 'error';
 
 const Channel: React.FC<ChannelProps> = () => {
     const { language } = useLanguage();
@@ -20,44 +17,46 @@ const Channel: React.FC<ChannelProps> = () => {
 
     const canTransmit =
         handle.trim().length > 0 && message.trim().length > 0;
+    const isTransmitLocked = state === 'opening' || state === 'opened';
 
-    async function transmit() {
-        if (!canTransmit || state === 'sending') return;
+    function getMailtoHref() {
+        const trimmedHandle = handle.trim();
+        const trimmedEmail = email.trim();
+        const subject = `After Hours channel transmission from ${trimmedHandle}`;
+        const body = [
+            'AFTER-HOURS / transmission layer',
+            '',
+            `IDENT :: ${trimmedHandle}`,
+            `ADDR :: ${trimmedEmail || 'not provided'}`,
+            '',
+            'MSG ::',
+            message.trim(),
+        ].join('\n');
 
-        setState('sending');
+        return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    function transmit(event?: React.FormEvent<HTMLFormElement>) {
+        event?.preventDefault();
+
+        if (!canTransmit || isTransmitLocked) return;
+
+        setState('opening');
         setStatusText('');
 
         try {
-            const res = await fetch(API_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    name: handle,
-                    email: email.trim() || 'no-reply@after-hours.dev',
-                    message,
-                    company: '',
-                }),
-            });
-
-            if (res.ok) {
-                setState('sent');
-                setStatusText(language === 'id' ? 'transmisi diterima.' : 'transmission received.');
-                setHandle('');
-                setEmail('');
-                setMessage('');
-            } else {
-                setState('error');
-                setStatusText(language === 'id' ? 'transmisi gagal. coba lagi.' : 'transmission failed. try again.');
-            }
+            window.location.href = getMailtoHref();
+            setState('opened');
+            setStatusText(language === 'id' ? 'draf email dibuka.' : 'email draft opened.');
         } catch {
             setState('error');
-            setStatusText(language === 'id' ? 'sinyal hilang. periksa koneksi.' : 'signal lost. check connection.');
+            setStatusText(language === 'id' ? 'sinyal gagal. gunakan alamat direct.' : 'signal failed. use the direct address.');
         }
     }
 
     // Reset status after a delay
     useEffect(() => {
-        if (state === 'sent' || state === 'error') {
+        if (state === 'opened' || state === 'error') {
             const t = setTimeout(() => {
                 setState('idle');
                 setStatusText('');
@@ -117,7 +116,7 @@ const Channel: React.FC<ChannelProps> = () => {
             <div style={styles.sectionDivider} />
 
             {/* Form */}
-            <div style={styles.form}>
+            <form style={styles.form} onSubmit={transmit}>
                 {/* Handle */}
                 <div style={styles.fieldGroup}>
                     <label style={styles.fieldLabel}>
@@ -131,7 +130,7 @@ const Channel: React.FC<ChannelProps> = () => {
                         placeholder={language === 'id' ? 'siapa yang mentransmisi' : "who's transmitting"}
                         value={handle}
                         onChange={(e) => setHandle(e.target.value)}
-                        disabled={state === 'sending' || state === 'sent'}
+                        disabled={state === 'opening'}
                         autoComplete="off"
                         spellCheck={false}
                     />
@@ -152,7 +151,7 @@ const Channel: React.FC<ChannelProps> = () => {
                         placeholder={language === 'id' ? 'alamat balasan' : 'return address'}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        disabled={state === 'sending' || state === 'sent'}
+                        disabled={state === 'opening'}
                         autoComplete="off"
                         spellCheck={false}
                     />
@@ -170,7 +169,7 @@ const Channel: React.FC<ChannelProps> = () => {
                         placeholder={language === 'id' ? 'tinggalkan pesan di ruang kerja...' : 'leave a message in the workspace...'}
                         value={message}
                         onChange={(e) => setMessage(e.target.value)}
-                        disabled={state === 'sending' || state === 'sent'}
+                        disabled={state === 'opening'}
                         spellCheck={false}
                     />
                 </div>
@@ -184,13 +183,13 @@ const Channel: React.FC<ChannelProps> = () => {
                             styles.submitBtn,
                             !canTransmit && styles.submitBtnDisabled
                         )}
-                        onMouseDown={transmit}
-                        disabled={!canTransmit || state === 'sending' || state === 'sent'}
+                        type="submit"
+                        disabled={!canTransmit || isTransmitLocked}
                     >
-                        {state === 'sending' ? (
-                            <span className="loading">{language === 'id' ? 'mentransmisi' : 'transmitting'}</span>
-                        ) : state === 'sent' ? (
-                            language === 'id' ? 'tertransmisi.' : 'transmitted.'
+                        {state === 'opening' ? (
+                            <span className="loading">{language === 'id' ? 'membuka kanal' : 'opening channel'}</span>
+                        ) : state === 'opened' ? (
+                            language === 'id' ? 'kanal terbuka.' : 'channel opened.'
                         ) : (
                             language === 'id' ? 'kirim transmisi' : 'send transmission'
                         )}
@@ -209,7 +208,7 @@ const Channel: React.FC<ChannelProps> = () => {
                         </p>
                     )}
                 </div>
-            </div>
+            </form>
 
             {/* Footer */}
             <div style={styles.footer}>
@@ -314,6 +313,7 @@ const styles: StyleSheetCSS = {
 
     // Form
     form: {
+        display: 'flex',
         flexDirection: 'column',
         maxWidth: 560,
     },
