@@ -8,11 +8,12 @@ import Sizes from '../Utils/Sizes';
 import Camera from '../Camera/Camera';
 import EventEmitter from '../Utils/EventEmitter';
 
+const IFRAME_SCALE = 1.15;
 const SCREEN_SIZE = { w: 1280, h: 1024 };
 const IFRAME_PADDING = 32;
 const IFRAME_SIZE = {
-    w: SCREEN_SIZE.w - IFRAME_PADDING,
-    h: SCREEN_SIZE.h - IFRAME_PADDING,
+    w: (SCREEN_SIZE.w - IFRAME_PADDING) / IFRAME_SCALE,
+    h: (SCREEN_SIZE.h - IFRAME_PADDING) / IFRAME_SCALE,
 };
 
 export default class MonitorScreen extends EventEmitter {
@@ -141,6 +142,13 @@ export default class MonitorScreen extends EventEmitter {
         container.style.height = this.screenSize.height + 'px';
         container.style.opacity = '1';
         container.style.background = '#151d1d';
+        container.style.overflow = 'hidden';
+
+        // Create jitter wrapper to prevent transform conflict
+        const jitterWrapper = document.createElement('div');
+        jitterWrapper.style.width = this.screenSize.width + 'px';
+        jitterWrapper.style.height = this.screenSize.height + 'px';
+        jitterWrapper.className = 'jitter';
 
         // Create iframe
         const iframe = document.createElement('iframe');
@@ -185,7 +193,7 @@ export default class MonitorScreen extends EventEmitter {
 
         // Set iframe attributes
         // PROD
-        iframe.src = 'https://after-hours-os.vercel.app/';
+        iframe.src = 'https://after-hours-os.vercel.app/?monitor=1';
         /**
          * Use dev server is query params are present
          *
@@ -197,20 +205,24 @@ export default class MonitorScreen extends EventEmitter {
         if (urlParams.has('dev')) {
             iframe.src = 'http://localhost:3000/';
         }
-        iframe.style.width = this.screenSize.width + 'px';
-        iframe.style.height = this.screenSize.height + 'px';
-        iframe.style.padding = IFRAME_PADDING + 'px';
+        iframe.style.width = (this.screenSize.width / IFRAME_SCALE) + 'px';
+        iframe.style.height = (this.screenSize.height / IFRAME_SCALE) + 'px';
+        iframe.style.padding = (IFRAME_PADDING / IFRAME_SCALE) + 'px';
         iframe.style.boxSizing = 'border-box';
         iframe.style.opacity = '1';
         iframe.style.filter =
-            'brightness(0.94) contrast(1.18) saturate(0.72) sepia(0.1)';
-        iframe.className = 'jitter';
+            'brightness(0.98) contrast(1.05) saturate(0.9) sepia(0.05)';
+        iframe.style.transform = `scale(${IFRAME_SCALE})`;
+        iframe.style.transformOrigin = 'top left';
         iframe.id = 'computer-screen';
         iframe.frameBorder = '0';
         iframe.title = 'AfterHoursOS';
 
-        // Add iframe to container
-        container.appendChild(iframe);
+        // Add iframe to jitter wrapper
+        jitterWrapper.appendChild(iframe);
+
+        // Add jitter wrapper to container
+        container.appendChild(jitterWrapper);
 
         // Create CSS plane
         this.createCssPlane(container);
@@ -275,25 +287,25 @@ export default class MonitorScreen extends EventEmitter {
             smudge: {
                 texture: textures.monitorSmudgeTexture,
                 blending: THREE.AdditiveBlending,
-                opacity: 0.035,
+                opacity: 0.02,
                 offset: 24,
             },
             innerShadow: {
                 texture: textures.monitorShadowTexture,
                 blending: THREE.NormalBlending,
-                opacity: 1,
+                opacity: 0.8,
                 offset: 5,
             },
             video: {
                 texture: this.videoTextures['video-1'],
                 blending: THREE.AdditiveBlending,
-                opacity: 0.025,
+                opacity: 0.015,
                 offset: 10,
             },
             video2: {
                 texture: this.videoTextures['video-2'],
                 blending: THREE.AdditiveBlending,
-                opacity: 0.01,
+                opacity: 0.005,
                 offset: 15,
             },
         };

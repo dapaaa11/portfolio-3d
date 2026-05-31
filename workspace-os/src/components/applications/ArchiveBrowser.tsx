@@ -169,6 +169,17 @@ const ArchiveBrowser: React.FC<ArchiveBrowserProps> = (props) => {
                         50% { opacity: 0; }
                         100% { opacity: 1; }
                     }
+                    .kb-portal-tile {
+                        transition: background-color 0.1s ease;
+                    }
+                    .kb-portal-tile:hover {
+                        background-color: #f5f5f5 !important;
+                    }
+                    .kb-portal-tile:active {
+                        border-style: inset !important;
+                        border-color: #808080 #ffffff #ffffff #808080 !important;
+                        box-shadow: none !important;
+                    }
                 `}</style>
 
                 {/* 1. Browser Toolbar */}
@@ -366,6 +377,7 @@ const ArchiveBrowser: React.FC<ArchiveBrowserProps> = (props) => {
                                                         {topics.map(topic => (
                                                             <div key={topic.path} style={styles.serpItem}>
                                                                 <div 
+                                                                    className="serp-link"
                                                                     style={styles.serpLink}
                                                                     onClick={() => handleTopicClick(topic.path)}
                                                                     onMouseEnter={() => setHoverStatus(`Open ${topic.path}`)}
@@ -373,8 +385,8 @@ const ArchiveBrowser: React.FC<ArchiveBrowserProps> = (props) => {
                                                                 >
                                                                     {topic.title}
                                                                 </div>
-                                                                <div style={styles.serpPath}>{topic.path}</div>
-                                                                <div style={styles.serpDesc}>
+                                                                <div className="meta-text" style={styles.serpPath}>{topic.path}</div>
+                                                                <div className="meta-text" style={styles.serpDesc}>
                                                                     {language === "en" 
                                                                         ? topic.role 
                                                                         : (topic.content.id.split('\n')[0].substring(0, 100) + '...')
@@ -401,31 +413,31 @@ const ArchiveBrowser: React.FC<ArchiveBrowserProps> = (props) => {
                                     <div style={styles.portalBody}>
                                         <div style={styles.portalTilesSection}>
                                             <div style={styles.portalTilesGrid}>
-                                                <div style={styles.portalTile} onClick={() => executeSearch('web')} onMouseEnter={() => setHoverStatus('Search local pages: web')} onMouseLeave={() => setHoverStatus(null)}>
+                                                <div className="kb-portal-tile" style={styles.portalTile} onClick={() => executeSearch('web')} onMouseEnter={() => setHoverStatus('Search local pages: web')} onMouseLeave={() => setHoverStatus(null)}>
                                                     <div style={styles.portalTileTitle}>WEB / FRONTEND</div>
                                                     <div style={styles.portalTileDesc}>
                                                         {language === "en" ? "Web Technologies" : "Teknologi Web"}
                                                     </div>
                                                 </div>
-                                                <div style={styles.portalTile} onClick={() => executeSearch('system')} onMouseEnter={() => setHoverStatus('Search local pages: system')} onMouseLeave={() => setHoverStatus(null)}>
+                                                <div className="kb-portal-tile" style={styles.portalTile} onClick={() => executeSearch('system')} onMouseEnter={() => setHoverStatus('Search local pages: system')} onMouseLeave={() => setHoverStatus(null)}>
                                                     <div style={styles.portalTileTitle}>SYSTEMS</div>
                                                     <div style={styles.portalTileDesc}>
                                                         {language === "en" ? "Internal OS logic" : "Logika OS internal"}
                                                     </div>
                                                 </div>
-                                                <div style={styles.portalTile} onClick={() => executeSearch('knowledge')} onMouseEnter={() => setHoverStatus('Search local pages: knowledge')} onMouseLeave={() => setHoverStatus(null)}>
+                                                <div className="kb-portal-tile" style={styles.portalTile} onClick={() => executeSearch('knowledge')} onMouseEnter={() => setHoverStatus('Search local pages: knowledge')} onMouseLeave={() => setHoverStatus(null)}>
                                                     <div style={styles.portalTileTitle}>KNOWLEDGE</div>
                                                     <div style={styles.portalTileDesc}>
                                                         {language === "en" ? "General IT records" : "Catatan IT umum"}
                                                     </div>
                                                 </div>
-                                                <div style={styles.portalTile} onClick={() => executeSearch('stack')} onMouseEnter={() => setHoverStatus('Search local pages: stack')} onMouseLeave={() => setHoverStatus(null)}>
+                                                <div className="kb-portal-tile" style={styles.portalTile} onClick={() => executeSearch('stack')} onMouseEnter={() => setHoverStatus('Search local pages: stack')} onMouseLeave={() => setHoverStatus(null)}>
                                                     <div style={styles.portalTileTitle}>STACK</div>
                                                     <div style={styles.portalTileDesc}>
                                                         {language === "en" ? "Installed tools" : "Alat terinstal"}
                                                     </div>
                                                 </div>
-                                                <div style={styles.portalTile} onClick={() => executeSearch('deployment')} onMouseEnter={() => setHoverStatus('Search local pages: deployment')} onMouseLeave={() => setHoverStatus(null)}>
+                                                <div className="kb-portal-tile" style={styles.portalTile} onClick={() => executeSearch('deployment')} onMouseEnter={() => setHoverStatus('Search local pages: deployment')} onMouseLeave={() => setHoverStatus(null)}>
                                                     <div style={styles.portalTileTitle}>TOOLS / DEPLOY</div>
                                                     <div style={styles.portalTileDesc}>
                                                         {language === "en" ? "Build & Deploy" : "Build & Deploy"}
@@ -914,7 +926,7 @@ const styles: StyleSheetCSS = {
         backgroundColor: '#ffffff',
         display: 'flex',
         flexDirection: 'column',
-        gap: '24px',
+        gap: '32px',
         alignItems: 'center',
     },
     portalHeaderArea: {
@@ -922,20 +934,21 @@ const styles: StyleSheetCSS = {
     },
     portalTitle: {
         fontFamily: 'MSSerif',
-        fontSize: 28,
+        fontSize: 34,
+        fontWeight: 'bold',
         color: '#1a1c1d',
         margin: '0 0 4px 0',
     },
     portalSubtitle: {
         fontFamily: 'MSSans',
-        fontSize: 14,
+        fontSize: 16,
         color: '#5a6060',
         letterSpacing: '1px',
     },
     portalBody: {
         display: 'flex',
         flexDirection: 'row',
-        gap: '32px',
+        gap: '36px',
         width: '100%',
         maxWidth: '1000px',
         alignItems: 'flex-start',
@@ -953,17 +966,20 @@ const styles: StyleSheetCSS = {
         width: '100%',
     },
     portalTile: {
-        backgroundColor: '#f0f0f0',
-        border: '2px outset #dfdfdf',
-        padding: '16px',
+        backgroundColor: '#e4e4e4',
+        border: '3px outset #ffffff',
+        borderBottomColor: '#808080',
+        borderRightColor: '#808080',
+        padding: '20px',
         cursor: 'pointer',
-        boxShadow: '1px 1px 0px rgba(0,0,0,0.1)',
+        boxShadow: '1px 1px 0px #000000',
         display: 'flex',
         flexDirection: 'column',
+        boxSizing: 'border-box',
     },
     portalTileTitle: {
         fontFamily: 'MSSerif',
-        fontSize: 14,
+        fontSize: 16,
         fontWeight: 'bold',
         color: '#0000ee',
         marginBottom: '8px',
@@ -971,23 +987,24 @@ const styles: StyleSheetCSS = {
     },
     portalTileDesc: {
         fontFamily: 'MSSans',
-        fontSize: 11,
+        fontSize: 13,
         color: '#1a1c1d',
         lineHeight: '1.5',
     },
     portalWelcomeBox: {
         flex: 1,
-        padding: '20px',
+        padding: '24px',
         backgroundColor: '#f8f8f8',
-        border: '1px solid #cccccc',
+        border: '2px inset #808080',
+        boxSizing: 'border-box',
     },
     portalWelcomeHeader: {
         fontFamily: 'MSSerif',
-        fontSize: 18,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#0000ee',
-        marginBottom: '12px',
-        borderBottom: '1px solid #dfdfdf',
+        marginBottom: '16px',
+        borderBottom: '2px solid #dfdfdf',
         paddingBottom: '8px',
     },
     docSubtitle: {
@@ -1001,8 +1018,8 @@ const styles: StyleSheetCSS = {
         paddingBottom: 4,
     },
     portalIntro: {
-        fontSize: 12,
-        lineHeight: '1.5',
+        fontSize: 14,
+        lineHeight: '1.6',
         color: '#1a1c1d',
         whiteSpace: 'pre-wrap',
         margin: 0,
